@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wizarding Archive — Hogwarts Fan Portal</title>
+<style>
+:root{--gold:#e9c477;--cream:#f5eedc;--muted:#c6bea9;--bg:#111321;--panel:#1b1b30;--line:#806b4c66;--purple:#9f8bd6;--green:#75b99a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#392850 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#173c42 0,transparent 35%),linear-gradient(145deg,#101321,#19182b 60%,#10191d);color:var(--cream);font-family:Georgia,serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:57px 57px}
+header{position:sticky;top:0;z-index:10;background:#101321eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{max-width:1150px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{color:var(--gold);letter-spacing:.13em;font-size:.9rem}.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-size:.92rem}.links a:hover{color:var(--gold)}
+main{max-width:1150px;margin:auto;padding:25px 22px 80px}.hero{min-height:390px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px}.eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.75rem}.hero h1{font-size:clamp(2.8rem,6vw,5.5rem);line-height:.98;font-weight:normal;margin:15px 0}.hero h1 em{color:var(--gold);font-style:normal}.hero p{color:var(--muted);font-size:1.1rem;line-height:1.65;max-width:630px}.crest{width:min(290px,65vw);aspect-ratio:1;border:1px solid #e9c47788;border-radius:50%;display:grid;place-items:center;margin:auto;position:relative;box-shadow:0 0 75px #9f8bd633,inset 0 0 50px #9f8bd622}.crest:before,.crest:after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%;inset:17px}.crest:after{inset:37px}.crest span{font-size:6rem;filter:drop-shadow(0 0 18px #e9c47788)}
+.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#e9c477,#a77a3c);color:#1b1720;padding:11px 17px;border-radius:5px;font:bold 1rem Georgia;cursor:pointer}.btn.alt{background:transparent;color:var(--gold)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.section{margin-top:48px;scroll-margin-top:90px}.head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}.head h2{font-size:2rem;font-weight:normal;margin:0}.head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card,.panel{background:#1b1b30ed;border:1px solid var(--line);border-radius:13px;padding:21px;box-shadow:0 14px 35px #0002}.card .ico{font-size:2rem}.card h3{font-weight:normal;color:var(--gold);margin:10px 0}.card p{color:var(--muted);line-height:1.55;margin:0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tab{padding:9px 13px;border:1px solid var(--line);background:#ffffff08;color:var(--muted);border-radius:7px;cursor:pointer;font:inherit}.tab.active{color:var(--gold);border-color:var(--gold);background:#e9c47714}
+.playgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:15px}.game{background:#1b1b30ed;border:1px solid var(--line);border-radius:13px;padding:24px;min-height:330px}.meta{display:flex;justify-content:space-between;color:var(--gold);font-size:.9rem}.progress{height:6px;background:#ffffff18;border-radius:8px;margin:15px 0 23px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));width:0%;transition:.3s}.prompt{font-size:1.5rem;line-height:1.4;margin:0 0 18px}.choices{display:grid;gap:9px}.choice{padding:13px 14px;text-align:left;border-radius:8px;border:1px solid #ffffff28;background:#ffffff08;color:var(--cream);font:inherit;cursor:pointer}.choice:hover:not(:disabled){border-color:var(--gold);background:#e9c47712}.choice.selected{border-color:var(--gold);background:#e9c47720;color:var(--gold)}.choice:disabled{cursor:default}.feedback{color:var(--muted);min-height:44px;line-height:1.5;margin:13px 0}.side{display:flex;flex-direction:column;gap:12px}.small{font-size:.82rem;color:var(--muted)}.big{font-size:1.8rem;color:var(--gold);margin:7px 0}.result{border:1px solid var(--gold);border-radius:12px;padding:18px;margin-top:16px;background:#e9c4770d}.result h3{color:var(--gold);font-size:1.7rem;margin:5px 0}.hidden{display:none!important}
+.stickers{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.sticker{min-height:125px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#29243f,#171b2b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;padding:10px}.sticker .emoji{font-size:2.3rem}.sticker strong{font-size:.85rem;color:var(--gold);font-weight:normal}.sticker small{font-size:.7rem;color:var(--muted)}.locked{filter:grayscale(1);opacity:.36}
+.bookrow{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.book{background:#1b1b30;border:1px solid var(--line);border-radius:10px;padding:15px;cursor:pointer;color:var(--cream);text-align:left;font:inherit}.book:hover{border-color:var(--gold)}.book b{display:block;color:var(--gold);font-weight:normal;margin-bottom:7px}.book span{font-size:.82rem;color:var(--muted)}
+.lore{border-left:3px solid var(--gold);padding:4px 0 4px 15px;color:var(--muted);line-height:1.6}
+footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.6}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--gold);color:#191522;padding:12px 18px;border-radius:8px;opacity:0;transition:.25s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:780px){nav{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;text-align:center;padding:35px 0}.hero p{margin:auto}.actions{justify-content:center}.crest{width:190px}.grid{grid-template-columns:1fr}.playgrid{grid-template-columns:1fr}.stickers{grid-template-columns:repeat(2,1fr)}.bookrow{grid-template-columns:repeat(2,1fr)}.head{align-items:start;flex-direction:column}}
+
+/* Version 3 additions */
+.great-hall{background:linear-gradient(120deg,#2c2442dd,#172d35ee);border:1px solid #e9c47766;border-radius:16px;padding:25px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.great-hall h3{font-size:1.8rem;color:var(--gold);font-weight:normal;margin:8px 0}.great-hall p{color:var(--muted);line-height:1.6;margin:5px 0}.house-seal{font-size:4rem;filter:drop-shadow(0 0 18px #e9c47766)}
+.creature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.creature{background:#1b1b30;border:1px solid var(--line);border-radius:11px;padding:16px}.creature .ico{font-size:2rem}.creature h3{color:var(--gold);font-weight:normal;margin:8px 0}.creature p{color:var(--muted);font-size:.9rem;line-height:1.5;margin:0}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.profile-tile{background:#ffffff08;border:1px solid var(--line);padding:15px;border-radius:10px}.profile-tile b{display:block;color:var(--gold);font-size:1.15rem;font-weight:normal;margin:5px 0}.achievement-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.achievement{border:1px solid var(--line);border-radius:30px;padding:7px 11px;color:var(--muted);font-size:.8rem}.achievement.earned{border-color:var(--gold);color:var(--gold);background:#e9c47712}
+.duel-timer{font-size:1.3rem;color:var(--gold);font-variant-numeric:tabular-nums}.patronus-art{font-size:4rem;text-align:center;margin:6px}
+@media(max-width:780px){.great-hall{grid-template-columns:1fr;text-align:center}.creature-grid{grid-template-columns:1fr 1fr}.profile-grid{grid-template-columns:1fr}}
+
+</style></head>
+<body>
+<header><nav><div class="brand">✦ THE WIZARDING ARCHIVE</div><div class="links"><a href="#sorting">Sorting</a><a href="#wand">Wandmaker</a><a href="#quiz">Book quizzes</a><a href="#vault">Sticker vault</a><a href="#prophet">Daily Prophet</a></div></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">An unofficial fan-made Hogwarts portal</div><h1>Your story<br>begins at <em>Hogwarts.</em></h1><p>Discover your Hogwarts house, meet your wand, challenge your book knowledge, and earn a collection of magical character stickers. The archive remembers your progress on this device.</p><div class="actions"><a href="#sorting"><button class="btn">Begin your journey ✦</button></a><a href="#quiz"><button class="btn alt">Take a book quiz</button></a></div></div><div class="crest"><span>⚡</span></div></section>
+<section class="section"><div class="head"><h2>Explore the archive</h2><p>Your personal corner of the wizarding world</p></div><div class="grid"><article class="card"><div class="ico">🎩</div><h3>The Sorting Ceremony</h3><p>Answer personality dilemmas and discover which Hogwarts house best matches your choices.</p></article><article class="card"><div class="ico">🪄</div><h3>The Wandmaker's Study</h3><p>Discover a wand wood, magical core, and flexibility based on your instincts and values.</p></article><article class="card"><div class="ico">🏆</div><h3>Trials & treasures</h3><p>Take book-by-book quizzes, earn points, and unlock character badges and achievements.</p></article></div></section>
+
+<section class="section" id="sorting"><div class="head"><h2>Ⅰ. The Sorting Ceremony</h2><p>There is no timer. Choose what feels most like you.</p></div><div class="playgrid"><div class="game"><div class="meta"><span id="sortStep">The Hat is considering you</span><span id="sortCount">1 / 6</span></div><div class="progress"><span id="sortBar"></span></div><h3 class="prompt" id="sortQ"></h3><div class="choices" id="sortChoices"></div><div class="feedback" id="sortFeedback">Your choices shape your result.</div><button class="btn" id="sortNext" disabled>Next question →</button><div class="result hidden" id="sortResult"></div></div><aside class="side"><div class="card"><div class="small">YOUR HOUSE</div><div class="big" id="houseStat">Undetermined</div><p class="small">Your result is saved on this device. Retake the ceremony any time.</p></div><div class="card"><div class="small">HOUSE MOTTO</div><p id="houseMotto" style="color:var(--muted);line-height:1.5">The Hat sees more than you know.</p></div></aside></div></section>
+
+<section class="section" id="wand"><div class="head"><h2>Ⅱ. The Wandmaker's Study</h2><p>Discover your magical match</p></div><div class="playgrid"><div class="game"><div class="meta"><span id="wandStep">A wand chooses its wizard</span><span id="wandCount">1 / 5</span></div><div class="progress"><span id="wandBar"></span></div><h3 class="prompt" id="wandQ"></h3><div class="choices" id="wandChoices"></div><div class="feedback" id="wandFeedback">Follow your instincts; there are no wrong answers.</div><button class="btn" id="wandNext" disabled>Next question →</button><div class="result hidden" id="wandResult"></div></div><aside class="side"><div class="card"><div class="small">YOUR WAND</div><div class="big" id="wandStat">Not yet chosen</div><p class="small">Your wand profile will appear here after the study.</p></div><div class="card"><div class="small">A NOTE FROM OLLIVANDER</div><p class="small">A wand's wood and core are symbolic traditions in this fan-made personality experience.</p></div></aside></div></section>
+
+<section class="section" id="quiz"><div class="head"><h2>Ⅲ. The Book Trials</h2><p>Choose a volume, then prove your knowledge.</p></div><div class="bookrow" id="bookButtons"></div><div class="playgrid" style="margin-top:15px"><div class="game"><div class="meta"><span id="quizTitle">The Philosopher's Stone</span><span id="quizCount">Ready</span></div><div class="progress"><span id="quizBar"></span></div><h3 class="prompt" id="quizQ">Select a book above to begin your challenge.</h3><div class="choices" id="quizChoices"></div><div class="feedback" id="quizFeedback">Each completed challenge can earn you a character sticker.</div><button class="btn" id="quizNext" disabled>Next question →</button><div class="result hidden" id="quizResult"></div></div><aside class="side"><div class="card"><div class="small">ARCHIVE POINTS</div><div class="big" id="points">0</div><p class="small">Earn one point for every correct answer.</p></div><div class="card"><div class="small">BEST BOOK SCORE</div><div class="big" id="bestScore">—</div><p class="small">Your strongest completed book challenge.</p></div></aside></div></section>
+
+<section class="section" id="vault"><div class="head"><h2>Ⅳ. Character sticker vault</h2><p>Unlock badges through quizzes and milestones</p></div><div class="stickers" id="stickerGrid"></div></section>
+<section class="section" id="prophet"><div class="head"><h2>Ⅴ. The Daily Prophet</h2><p>Curator's dispatches from the books</p></div><div class="grid"><article class="card"><div class="ico">🪞</div><h3>The Mirror of Erised</h3><p>The mirror reveals a person's deepest desire, not their outward appearance. Its name is “Desire” spelled backwards.</p></article><article class="card"><div class="ico">🦉</div><h3>Owl post</h3><p>Owls carry letters and parcels throughout the wizarding world, with magical means helping messages find their recipients.</p></article><article class="card"><div class="ico">🚂</div><h3>Platform mystery</h3><p>The Hogwarts Express departs from the concealed Platform Nine and Three-Quarters at King's Cross.</p></article></div><p class="lore" style="margin-top:18px"><b style="color:var(--cream)">Curator's challenge:</b> Can you remember which book first introduced each character, magical object, and secret? Explore all seven trials to find out.</p></section>
+</main>
+<section class="section" id="greatHall">
+ <div class="head"><h2>Ⅵ. Welcome to the Great Hall</h2><p>Your own corner of Hogwarts</p></div>
+ <div class="great-hall">
+  <div><div class="eyebrow">Your Hogwarts welcome</div><h3 id="hallWelcome">The doors are open, young witch or wizard.</h3><p id="hallText">Complete your Sorting Ceremony and wand study to personalize your Great Hall welcome.</p><div class="actions"><a href="#sorting"><button class="btn alt">Visit the Sorting Hat</button></a><a href="#profile"><button class="btn">View my profile</button></a></div></div>
+  <div class="house-seal" id="hallSeal">🏰</div>
+ </div>
+</section>
+<section class="section" id="patronus">
+ <div class="head"><h2>Ⅶ. The Patronus Chamber</h2><p>Find the animal that reflects your inner light</p></div>
+ <div class="playgrid"><div class="game">
+  <div class="meta"><span id="patronusStep">Think of a happy memory</span><span id="patronusCount">1 / 5</span></div>
+  <div class="progress"><span id="patronusBar"></span></div>
+  <h3 class="prompt" id="patronusQ">When you need strength, what do you turn to?</h3>
+  <div class="choices" id="patronusChoices"></div><div class="feedback" id="patronusFeedback">Choose instinctively. This is a playful personality quiz.</div>
+  <button class="btn" id="patronusNext" disabled>Next question →</button>
+  <div class="result hidden" id="patronusResult"></div>
+ </div><aside class="side"><div class="card"><div class="small">YOUR PATRONUS</div><div class="big" id="patronusStat">Undiscovered</div><p class="small">Your Patronus will join your profile when revealed.</p></div><div class="card"><div class="small">A REMINDER</div><p class="small">This is a fan-made personality interpretation, not an official Wizarding World result.</p></div></aside></div>
+</section>
+<section class="section" id="duelling">
+ <div class="head"><h2>Ⅷ. The Duelling Club</h2><p>Five quick questions · race the clock</p></div>
+ <div class="playgrid"><div class="game">
+  <div class="meta"><span id="duelStatus">Ready when you are</span><span class="duel-timer" id="duelTimer">00:30</span></div>
+  <div class="progress"><span id="duelBar"></span></div>
+  <h3 class="prompt" id="duelQ">Can you keep your cool under pressure?</h3>
+  <div class="choices" id="duelChoices"></div><div class="feedback" id="duelFeedback">Answer five questions before the timer runs out.</div>
+  <button class="btn" id="duelStart">Enter the duelling floor</button>
+  <div class="result hidden" id="duelResult"></div>
+ </div><aside class="side"><div class="card"><div class="small">DUELLING RECORD</div><div class="big" id="duelBest">No record</div><p class="small">Best score on this device.</p></div><div class="card"><div class="small">CLUB RULE</div><p class="small">This is a knowledge duel, not a spell-casting simulator. Quick thinking wins.</p></div></aside></div>
+</section>
+<section class="section" id="creatures">
+ <div class="head"><h2>Ⅸ. Magical Creature Field Guide</h2><p>A few fascinating residents of the wizarding world</p></div>
+ <div class="creature-grid">
+  <article class="creature"><div class="ico">🦅</div><h3>Hippogriff</h3><p>A proud magical creature that expects courtesy. A respectful bow is important before approaching one.</p></article>
+  <article class="creature"><div class="ico">🐉</div><h3>Dragon</h3><p>Powerful, formidable magical beings. Different breeds have distinct appearances and characteristics.</p></article>
+  <article class="creature"><div class="ico">🦌</div><h3>Thestral</h3><p>Winged, skeletal horses that are visible only to people who have witnessed and understood death.</p></article>
+  <article class="creature"><div class="ico">🧜</div><h3>Merpeople</h3><p>Intelligent aquatic communities with their own language and culture, including those in the Black Lake.</p></article>
+  <article class="creature"><div class="ico">🪶</div><h3>Phoenix</h3><p>Rare birds associated with renewal. Their tears have powerful healing properties.</p></article>
+  <article class="creature"><div class="ico">🪨</div><h3>Niffler</h3><p>A burrowing creature with a fondness for shiny objects, often getting into trouble around valuables.</p></article>
+ </div>
+</section>
+<section class="section" id="profile">
+ <div class="head"><h2>Ⅹ. Your Hogwarts Profile</h2><p>A local student record saved in this browser</p></div>
+ <div class="card"><div class="profile-grid">
+  <div class="profile-tile"><span class="small">HOUSE</span><b id="profileHouse">Not sorted</b><span class="small">Your Sorting Ceremony result</span></div>
+  <div class="profile-tile"><span class="small">WAND</span><b id="profileWand">Not discovered</b><span class="small">Your wandmaker profile</span></div>
+  <div class="profile-tile"><span class="small">PATRONUS</span><b id="profilePatronus">Not discovered</b><span class="small">Your Patronus form</span></div>
+ </div><div style="margin-top:18px;color:var(--gold)">Achievements</div><div class="achievement-row" id="achievements"></div>
+ <p class="small" style="margin-top:16px">Your profile and scores are stored in this browser only. They do not sync across devices or create a public account.</p>
+ </div>
+</section>
+
+<footer>Made by fans, for fans. This is an unofficial, non-commercial fan experience and is not affiliated with or endorsed by J.K. Rowling, Warner Bros., or the publishers. Harry Potter and related names and characters belong to their respective rights holders. This site uses original emoji-style fan badges, not official merchandise.</footer><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let profile=load("waProfile",{}),earned=new Set(load("waStickers",[])),points=Number(localStorage.getItem("waPoints")||0),best=load("waBest",{}),quizIndex=0,quizScore=0,quizSet=[],quizAnswered=false,sortIndex=0,sortAnswers=[],wandIndex=0,wandAnswers=[];
+const houses={Gryffindor:{emoji:"🦁",motto:"Where dwell the brave at heart — courage, nerve, and determination.",desc:"You value courage, standing up for others, and acting when it matters.",sticker:0},Hufflepuff:{emoji:"🦡",motto:"Where they are just and loyal — patience and fair play.",desc:"You value loyalty, fairness, patience, and the strength of a steady heart.",sticker:1},Ravenclaw:{emoji:"🦅",motto:"Where those of wit and learning will always find their kind.",desc:"You value curiosity, creativity, insight, and the pursuit of knowledge.",sticker:2},Slytherin:{emoji:"🐍",motto:"Those cunning folk use any means to achieve their ends.",desc:"You value ambition, resourcefulness, determination, and knowing your own mind.",sticker:3}};
+const sortQs=[
+{q:"A friend is being treated unfairly. What do you do?",a:[["Speak up, even if it is difficult.","Gryffindor"],["Stay beside them and offer support.","Hufflepuff"],["Find the facts and a clever way to help.","Ravenclaw"],["Work out the most effective way to change things.","Slytherin"]]},
+{q:"Which discovery would excite you most?",a:[["A hidden passage into a dangerous mystery.","Gryffindor"],["A place where forgotten creatures are protected.","Hufflepuff"],["A library of lost knowledge.","Ravenclaw"],["A rare opportunity to achieve something remarkable.","Slytherin"]]},
+{q:"Choose a quality you admire most.",a:[["Bravery","Gryffindor"],["Loyalty","Hufflepuff"],["Wisdom","Ravenclaw"],["Ambition","Slytherin"]]},
+{q:"A difficult challenge appears. Your first instinct is to…",a:[["Face it head-on.","Gryffindor"],["Make sure nobody is left behind.","Hufflepuff"],["Understand it before acting.","Ravenclaw"],["Plan a route to success.","Slytherin"]]},
+{q:"Which magical companion would you choose?",a:[["A bold phoenix.","Gryffindor"],["A devoted, gentle kneazle.","Hufflepuff"],["A curious, clever owl.","Ravenclaw"],["A watchful serpent.","Slytherin"]]},
+{q:"What would you most like people to remember about you?",a:[["That I stood up for what was right.","Gryffindor"],["That I was someone they could count on.","Hufflepuff"],["That I always kept learning.","Ravenclaw"],["That I made my ambitions real.","Slytherin"]]}];
+const wandQs=[
+{q:"Choose a place where you feel most inspired.",a:["An ancient forest","A quiet seaside at dawn","A candlelit study","A mountain beneath a storm"]},
+{q:"Which strength feels most natural to you?",a:["Compassion","Imagination","Resolve","Insight"]},
+{q:"When magic becomes unpredictable, you…",a:["Protect those nearby","Experiment and adapt","Take charge decisively","Observe for a hidden pattern"]},
+{q:"Choose an object to keep close.",a:["A well-worn keepsake","A mysterious old book","A polished compass","A small star map"]},
+{q:"What should your wand help you do?",a:["Heal and defend","Create and discover","Lead and overcome","Understand the unknown"]}
+];
+const wandTypes=[
+{wood:"Willow",core:"Unicorn hair",flex:"Supple",trait:"Empathetic, intuitive, and quietly resilient."},
+{wood:"Rowan",core:"Phoenix feather",flex:"Pleasingly springy",trait:"Protective, imaginative, and independent."},
+{wood:"Oak",core:"Dragon heartstring",flex:"Sturdy",trait:"Determined, bold, and energetic."},
+{wood:"Hazel",core:"Phoenix feather",flex:"Whippy",trait:"Perceptive, thoughtful, and inventive."},
+{wood:"Cedar",core:"Unicorn hair",flex:"Firm",trait:"Loyal, self-assured, and discerning."}
+];
+const books=[
+{title:"Philosopher's Stone",qs:[
+["What is the name of the wizarding bank?","Gringotts","Azkaban","Borgin and Burkes","St Mungo's",0,"Gringotts is the wizarding bank run by goblins."],
+["Who gives Harry his first ever broomstick?","Hagrid","McGonagall","Dumbledore","Oliver Wood",1,"Professor McGonagall arranges Harry's Nimbus Two Thousand."],
+["What is Fluffy guarding?","The Chamber","The Philosopher's Stone","A dragon egg","The Mirror",1,"Fluffy guards the trapdoor protecting the Stone."]]},
+{title:"Chamber of Secrets",qs:[
+["What kind of creature is Dobby?","Goblin","House-elf","Kneazle","Gnome",1,"Dobby is a house-elf bound to serve the Malfoy family."],
+["What is the name of the school ghost who haunts a girls' bathroom?","Nearly Headless Nick","The Grey Lady","Moaning Myrtle","The Bloody Baron",2,"Moaning Myrtle haunts the bathroom where the Chamber entrance is found."],
+["Which object contains Tom Riddle's memory?","A ring","A diary","A locket","A cup",1,"Tom Riddle's enchanted diary preserves a piece of his memory."]]},
+{title:"Prisoner of Azkaban",qs:[
+["Who is revealed to be Harry's godfather?","Remus Lupin","Sirius Black","Peter Pettigrew","Arthur Weasley",1,"Sirius Black is Harry's godfather."],
+["What is the name of the map's creators' group?","The Order","The Marauders","The Founders","The Knights",1,"The Marauders are Moony, Wormtail, Padfoot, and Prongs."],
+["What creature draws the Hogwarts carriages?","Thestrals","Hippogriffs","Abraxans","Centaurs",0,"Thestrals draw the carriages, though not everyone can see them."]]},
+{title:"Goblet of Fire",qs:[
+["Where is the Quidditch World Cup held?","A desert","A forest campsite","A castle","A stadium in London",1,"The Weasleys and Harry camp in a wooded area for the Cup."],
+["What is the name of the Durmstrang champion?","Viktor Krum","Cedric Diggory","Fleur Delacour","Igor Karkaroff",0,"Viktor Krum is the Durmstrang champion."],
+["Which task involves a lake?","First","Second","Third","None",1,"The champions must retrieve something precious from the lake."]]},
+{title:"Order of the Phoenix",qs:[
+["What is the name of the secret student group Harry teaches?","The Order","Dumbledore's Army","The Inquisitorial Squad","The Slug Club",1,"Dumbledore's Army practises Defence Against the Dark Arts."],
+["Who is the Defence Against the Dark Arts teacher?","Dolores Umbridge","Alastor Moody","Severus Snape","Remus Lupin",0,"Dolores Umbridge takes the post in Harry's fifth year."],
+["What is the name of the wizarding hospital?","St Mungo's","Azkaban","Gringotts","The Burrow",0,"St Mungo's Hospital for Magical Maladies and Injuries."]]},
+{title:"Half-Blood Prince",qs:[
+["Which subject does Slughorn teach?","Herbology","Potions","Charms","Divination",1,"Horace Slughorn returns to teach Potions."],
+["What object does Dumbledore ask Harry to retrieve memories from?","A Pensieve","A diary","A crystal ball","A mirror",0,"Dumbledore uses the Pensieve to examine memories."],
+["Who is the Half-Blood Prince?","Harry Potter","Tom Riddle","Severus Snape","Draco Malfoy",2,"The identity is revealed as Severus Snape."]]},
+{title:"Deathly Hallows",qs:[
+["Name one of the three Deathly Hallows.","The Elder Wand","The Marauder's Map","The Sword of Gryffindor","The Time-Turner",0,"The Elder Wand is one of the three Hallows."],
+["What is the name of the wizarding radio programme hosted by Lee Jordan and others?","Wizard Wireless","Potterwatch","The Quibbler","Hogwarts FM",1,"Potterwatch broadcasts news and messages to listeners."],
+["Which creature helps Harry, Ron, and Hermione escape from Gringotts?","A dragon","A hippogriff","A thestral","A phoenix",0,"They escape on the back of a Ukrainian Ironbelly dragon."]]}
+];
+const rewardList=[["Harry Potter","⚡"],["Hermione Granger","📚"],["Ron Weasley","♟️"],["Albus Dumbledore","🧙"],["Minerva McGonagall","🐈"],["Rubeus Hagrid","🪵"],["Luna Lovegood","🌙"],["Dobby","🧦"],["Sirius Black","🐾"],["Severus Snape","🧪"],["Ginny Weasley","🔥"],["Neville Longbottom","🌿"]];
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
+function award(i){if(!earned.has(i)){earned.add(i);save("waStickers",[...earned]);renderVault();toast("Sticker unlocked: "+rewardList[i][0]+" ✦")}}
+function renderVault(){$("stickerGrid").innerHTML=rewardList.map((r,i)=>`<div class="sticker ${earned.has(i)?"":"locked"}"><div class="emoji">${earned.has(i)?r[1]:"🔒"}</div><strong>${earned.has(i)?r[0]:"Undiscovered"}</strong><small>${earned.has(i)?"UNLOCKED":"Earn through challenges"}</small></div>`).join("")}
+function renderStats(){$("points").textContent=points;$("bestScore").textContent=Object.keys(best).length?Math.max(...Object.values(best))+"/3":"—";$("houseStat").textContent=profile.house?houses[profile.house].emoji+" "+profile.house:"Undetermined";$("houseMotto").textContent=profile.house?houses[profile.house].motto:"The Hat sees more than you know.";$("wandStat").textContent=profile.wand?profile.wand.wood+" wood":"Not yet chosen"}
+function startPersonality(kind){let isSort=kind==="sort",idx=isSort?sortIndex:wandIndex,qs=isSort?sortQs:wandQs,q=qs[idx],choices=isSort?q.a.map(x=>x[0]):q.a,box=$(isSort?"sortChoices":"wandChoices");$(isSort?"sortQ":"wandQ").textContent=q.q;$(isSort?"sortCount":"wandCount").textContent=(idx+1)+" / "+qs.length;$(isSort?"sortBar":"wandBar").style.width=(idx/qs.length*100)+"%";$(isSort?"sortFeedback":"wandFeedback").textContent="Choose the answer that feels right.";$(isSort?"sortNext":"wandNext").disabled=true;box.innerHTML="";choices.forEach((v,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>{if(isSort){sortAnswers[idx]=q.a[i][1]}else{wandAnswers[idx]=i} [...box.children].forEach(x=>{x.disabled=true});b.classList.add("selected");$(isSort?"sortFeedback":"wandFeedback").textContent="Choice recorded. Continue when ready." ;$(isSort?"sortNext":"wandNext").disabled=false};box.appendChild(b)})}
+function nextPersonality(kind){let isSort=kind==="sort",idx=isSort?sortIndex:wandIndex,limit=isSort?sortQs.length:wandQs.length;if(idx<limit-1){if(isSort)sortIndex++;else wandIndex++;startPersonality(kind)}else if(isSort)finishSort();else finishWand()}
+function finishSort(){let counts={Gryffindor:0,Hufflepuff:0,Ravenclaw:0,Slytherin:0};sortAnswers.forEach(x=>counts[x]++);let top=Math.max(...Object.values(counts)),ties=Object.keys(counts).filter(k=>counts[k]===top),house=ties[0];profile.house=house;save("waProfile",profile);let h=houses[house];$("sortBar").style.width="100%";$("sortStep").textContent="The Sorting Hat has decided";$("sortQ").textContent="The Hat has made its choice…";$("sortChoices").innerHTML="";$("sortFeedback").textContent="Your answers point toward "+house+"."; $("sortNext").disabled=true;$("sortResult").classList.remove("hidden");$("sortResult").innerHTML=`<div style="font-size:3rem">${h.emoji}</div><h3>${house}</h3><p>${h.desc}</p><p><i>${h.motto}</i></p><button class="btn alt" onclick="restartSort()">Retake ceremony</button>`;award(h.sticker);renderStats()}
+function restartSort(){sortIndex=0;sortAnswers=[];$("sortResult").classList.add("hidden");$("sortNext").disabled=false;$("sortNext").textContent="Next question →";startPersonality("sort")}
+function finishWand(){let sum=wandAnswers.reduce((a,b)=>a+b,0),w=wandTypes[sum%wandTypes.length];profile.wand=w;save("waProfile",profile);$("wandBar").style.width="100%";$("wandStep").textContent="A match has been found";$("wandQ").textContent="Your wand has chosen you."; $("wandChoices").innerHTML="";$("wandFeedback").textContent="Your answers have shaped this wand profile."; $("wandNext").disabled=true;$("wandResult").classList.remove("hidden");$("wandResult").innerHTML=`<div style="font-size:2.5rem">🪄</div><h3>${w.wood} wood</h3><p><b>Core:</b> ${w.core}<br><b>Flexibility:</b> ${w.flex}</p><p>${w.trait}</p><button class="btn alt" onclick="restartWand()">Discover another wand</button>`;award(7);renderStats()}
+function restartWand(){wandIndex=0;wandAnswers=[];$("wandResult").classList.add("hidden");$("wandNext").disabled=false;$("wandNext").textContent="Next question →";startPersonality("wand")}
+$("sortNext").onclick=()=>nextPersonality("sort");$("wandNext").onclick=()=>nextPersonality("wand");startPersonality("sort");startPersonality("wand");
+books.forEach((b,i)=>{let el=document.createElement("button");el.className="book";el.innerHTML=`<b>Volume ${i+1}</b><span>${b.title}</span>`;el.onclick=()=>startQuiz(i);$("bookButtons").appendChild(el)});
+function startQuiz(bookIndex){quizSet=books[bookIndex].qs;quizIndex=0;quizScore=0;quizAnswered=false;$("quizTitle").textContent=books[bookIndex].title;$("quizResult").classList.add("hidden");$("quizNext").classList.remove("hidden");$("quizNext").disabled=true;renderQuestion()}
+function renderQuestion(){let q=quizSet[quizIndex];$("quizCount").textContent=`Question ${quizIndex+1} / ${quizSet.length} · Score ${quizScore}`;$("quizBar").style.width=(quizIndex/quizSet.length*100)+"%";$("quizQ").textContent=q[0];$("quizFeedback").textContent="Choose your answer.";let box=$("quizChoices");box.innerHTML="";q.slice(1,5).forEach((v,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>answerQuiz(i,b);box.appendChild(b)});$("quizNext").disabled=true;$("quizNext").textContent=quizIndex===quizSet.length-1?"Finish challenge ✦":"Next question →"}
+function answerQuiz(i,btn){if(quizAnswered)return;quizAnswered=true;let q=quizSet[quizIndex],correct=q[5];[...$("quizChoices").children].forEach((b,j)=>{b.disabled=true;if(j===correct)b.classList.add("selected")});if(i===correct){quizScore++;points++;localStorage.setItem("waPoints",points);$("quizFeedback").textContent="Correct! "+q[6];}else{$("quizFeedback").textContent="Not quite. "+q[6];btn.style.borderColor="#d98080"}$("quizCount").textContent=`Question ${quizIndex+1} / ${quizSet.length} · Score ${quizScore}`;$("quizNext").disabled=false;renderStats()}
+function advanceQuiz(){if(quizIndex<quizSet.length-1){quizIndex++;quizAnswered=false;renderQuestion()}else finishQuiz()}
+function finishQuiz(){let title=$("quizTitle").textContent;best[title]=Math.max(best[title]||0,quizScore);save("waBest",best);let perfect=quizScore===quizSet.length;$("quizBar").style.width="100%";$("quizCount").textContent="Challenge complete";$("quizQ").textContent=`You scored ${quizScore} / ${quizSet.length}`;$("quizChoices").innerHTML="";$("quizFeedback").textContent=perfect?"Perfect score! An archive master at work.":"Every attempt makes your knowledge stronger. Try again to beat your score."; $("quizNext").classList.add("hidden");$("quizResult").classList.remove("hidden");$("quizResult").innerHTML=`<h3>${perfect?"Outstanding!":"Well played!"}</h3><p>${perfect?"You earned a perfect-score reward.":"Your score has been added to your archive."}</p><button class="btn" onclick="startQuiz(${books.findIndex(b=>b.title===title)})">Replay this book</button>`;award(perfect?8:Math.min(6,Math.floor(quizScore/1.5)));if(quizScore>=2)award(9);if(perfect)award(10);renderStats()}
+$("quizNext").onclick=advanceQuiz;
+// Version 3: Patronus, Great Hall, duelling club and student profile.
+const patronusQs=[
+ {q:"When you face a difficult day, what helps you most?",a:["The people I care about","A quiet moment to think","A new challenge to tackle","A chance to explore somewhere new"]},
+ {q:"Which setting feels most like home?",a:["A warm, lively gathering","A peaceful woodland","A wide open mountain path","A calm lakeside"]},
+ {q:"Choose the quality you most admire.",a:["Loyalty","Wisdom","Courage","Freedom"]},
+ {q:"A friend needs help. You are most likely to…",a:["Stay beside them, whatever happens","Listen carefully and offer perspective","Act quickly to protect them","Help them find a new way forward"]},
+ {q:"Choose a word that feels right.",a:["Devotion","Curiosity","Resolve","Wonder"]}
+];
+const patronusResults=[
+ {name:"Otter",emoji:"🦦",meaning:"Playful, inventive, and deeply loyal. You bring curiosity and warmth to the people around you."},
+ {name:"Stag",emoji:"🦌",meaning:"Steady, protective, and courageous. You stand tall for the people and principles that matter."},
+ {name:"Dolphin",emoji:"🐬",meaning:"Bright, sociable, and adaptable. You find connection and possibility even in unfamiliar waters."},
+ {name:"Wolf",emoji:"🐺",meaning:"Loyal, perceptive, and resilient. You value your chosen circle and protect it with determination."},
+ {name:"Hare",emoji:"🐇",meaning:"Quick-minded, alert, and resourceful. You find clever paths through unexpected situations."}
+];
+let patronusIndex=0,patronusAnswers=[],duelIndex=0,duelScore=0,duelTimer=null,duelRemaining=30,duelActive=false;
+const duelQuestions=[
+ ["Which spell is used to disarm an opponent?","Expelliarmus","Lumos","Accio","Alohomora",0],
+ ["What does 'Lumos' produce?","A shield","Light","A patronus","A flame",1],
+ ["Which plant screams when uprooted?","Mandrake","Mimbulus mimbletonia","Devil's Snare","Whomping Willow",0],
+ ["What is the name of the map that shows people in Hogwarts?","The Founder's Map","The Marauder's Map","The Secret Map","The Castle Chart",1],
+ ["Which object is used to view stored memories?","Pensieve","Deluminator","Sneakoscope","Remembrall",0]
+];
+function refreshProfile(){
+ $("hallWelcome").textContent=profile.house?`Welcome to the Great Hall, ${profile.house} student.`:"The doors are open, young witch or wizard.";
+ $("hallText").textContent=[profile.house?`The ${profile.house} table is waiting for you.`:"Your house awaits the Sorting Hat.",profile.wand?` Your ${profile.wand.wood} wand is part of your story.`:"",profile.patronus?` Your Patronus is the ${profile.patronus.name}.`:""].join("");
+ $("hallSeal").textContent=profile.house?houses[profile.house].emoji:"🏰";
+ $("profileHouse").textContent=profile.house||"Not sorted";
+ $("profileWand").textContent=profile.wand?`${profile.wand.wood} · ${profile.wand.core}`:"Not discovered";
+ $("profilePatronus").textContent=profile.patronus?`${profile.patronus.emoji} ${profile.patronus.name}`:"Not discovered";
+ const achievements=[
+  ["First Sorting",!!profile.house],["Wand Chosen",!!profile.wand],["Patronus Revealed",!!profile.patronus],
+  ["Book Explorer",Object.keys(best).length>0],["Perfect Chapter",Object.values(best).some(v=>v===3)],
+  ["Sticker Collector",earned.size>=6],["Duelling Debut",!!localStorage.getItem("waDuelBest")]
+ ];
+ $("achievements").innerHTML=achievements.map(([n,ok])=>`<span class="achievement ${ok?"earned":""}">${ok?"✦":"◇"} ${n}</span>`).join("");
+}
+const originalRenderStats=renderStats;
+renderStats=function(){originalRenderStats();refreshProfile()};
+function renderPatronus(){
+ const q=patronusQs[patronusIndex];$("patronusQ").textContent=q.q;$("patronusCount").textContent=`${patronusIndex+1} / ${patronusQs.length}`;$("patronusBar").style.width=(patronusIndex/patronusQs.length*100)+"%";$("patronusFeedback").textContent="Choose the answer that feels most like you.";$("patronusNext").disabled=true;$("patronusChoices").innerHTML="";
+ q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>{patronusAnswers[patronusIndex]=i;[...$("patronusChoices").children].forEach(x=>x.disabled=true);b.classList.add("selected");$("patronusFeedback").textContent="Your instinct has been recorded.";$("patronusNext").disabled=false};$("patronusChoices").appendChild(b)});
+}
+function finishPatronus(){
+ let sums=[0,0,0,0];patronusAnswers.forEach(v=>sums[v]++);let index=sums.indexOf(Math.max(...sums));let result=patronusResults[index];profile.patronus=result;save("waProfile",profile);
+ $("patronusBar").style.width="100%";$("patronusStep").textContent="Expecto Patronum!";$("patronusQ").textContent="Your Patronus has appeared."; $("patronusChoices").innerHTML="";$("patronusFeedback").textContent="A little light in the darkness."; $("patronusNext").disabled=true;$("patronusResult").classList.remove("hidden");$("patronusResult").innerHTML=`<div class="patronus-art">${result.emoji}</div><h3>${result.name} Patronus</h3><p>${result.meaning}</p><button class="btn alt" onclick="restartPatronus()">Try again</button>`;$("patronusStat").textContent=result.emoji+" "+result.name;award(11);refreshProfile();
+}
+function restartPatronus(){patronusIndex=0;patronusAnswers=[];$("patronusResult").classList.add("hidden");$("patronusNext").disabled=false;renderPatronus()}
+$("patronusNext").onclick=()=>{if(patronusIndex<patronusQs.length-1){patronusIndex++;renderPatronus()}else finishPatronus()};renderPatronus();
+function duelDisplay(){
+ let q=duelQuestions[duelIndex];$("duelStatus").textContent=`Round ${duelIndex+1} of 5 · ${duelScore} correct`;$("duelBar").style.width=(duelIndex/5*100)+"%";$("duelQ").textContent=q[0];$("duelFeedback").textContent="Choose quickly!";$("duelChoices").innerHTML="";
+ q.slice(1,5).forEach((v,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>duelAnswer(i,b);$("duelChoices").appendChild(b)});
+}
+function duelAnswer(i,btn){if(!duelActive)return;let q=duelQuestions[duelIndex];[...$("duelChoices").children].forEach((b,j)=>{b.disabled=true;if(j===q[5])b.classList.add("selected")});if(i===q[5]){duelScore++;points++;localStorage.setItem("waPoints",points);$("duelFeedback").textContent="Direct hit! Correct answer."}else{$("duelFeedback").textContent="Disarmed! The correct answer was "+q[q[5]+1]+"."}renderStats();setTimeout(()=>{if(!duelActive)return;duelIndex++;if(duelIndex>=5)endDuel();else duelDisplay()},650)}
+function startDuel(){clearInterval(duelTimer);duelIndex=0;duelScore=0;duelRemaining=30;duelActive=true;$("duelResult").classList.add("hidden");$("duelStart").disabled=true;$("duelStart").textContent="Duel in progress…";duelDisplay();updateDuelTimer();duelTimer=setInterval(()=>{duelRemaining--;updateDuelTimer();if(duelRemaining<=0)endDuel()},1000)}
+function updateDuelTimer(){$("duelTimer").textContent=`00:${String(Math.max(0,duelRemaining)).padStart(2,"0")}`}
+function endDuel(){if(!duelActive)return;duelActive=false;clearInterval(duelTimer);let old=Number(localStorage.getItem("waDuelBest")||0);if(duelScore>old)localStorage.setItem("waDuelBest",duelScore);$("duelBest").textContent=Math.max(old,duelScore)+"/5";$("duelStatus").textContent="Duel complete";$("duelBar").style.width=(duelIndex/5*100)+"%";$("duelQ").textContent=`You scored ${duelScore} / 5`; $("duelChoices").innerHTML="";$("duelFeedback").textContent=duelRemaining===0&&duelIndex<5?"Time's up! Practise and challenge again.":"Well dueled!";$("duelResult").classList.remove("hidden");$("duelResult").innerHTML=`<h3>${duelScore>=4?"Excellent duelling!":"Keep practising!"}</h3><p>${duelScore} correct answers. Best record: ${Math.max(old,duelScore)}/5.</p>`;$("duelStart").disabled=false;$("duelStart").textContent="Duel again";if(duelScore===5)award(10);refreshProfile()}
+$("duelStart").onclick=startDuel;
+$("duelBest").textContent=localStorage.getItem("waDuelBest")?localStorage.getItem("waDuelBest")+"/5":"No record";
+refreshProfile();
+
+renderVault();renderStats();
+</script></body></html>
